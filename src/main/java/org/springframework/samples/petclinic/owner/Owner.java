@@ -66,6 +66,10 @@ public class Owner extends Person {
 	@OrderBy("name")
 	private final List<Pet> pets = new ArrayList<>();
 
+	@Column
+	@NotBlank
+	private String email;
+
 	public String getAddress() {
 		return this.address;
 	}
@@ -98,6 +102,14 @@ public class Owner extends Person {
 		if (pet.isNew()) {
 			getPets().add(pet);
 		}
+	}
+
+	public String getEmail() {
+		return this.email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
 	}
 
 	/**
@@ -153,6 +165,7 @@ public class Owner extends Person {
 			.append("address", this.address)
 			.append("city", this.city)
 			.append("telephone", this.telephone)
+			.append("email", this.email)
 			.toString();
 	}
 
